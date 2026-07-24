@@ -1,0 +1,27 @@
+# Backend
+target/
+.mvn/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Local Maven repository used for builds in this workspace
+.m2repo/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+
+# IDE / editor
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

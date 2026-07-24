@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Sistema de Controle Financeiro</title>
+    <link rel="stylesheet" href="/styles.css"/>
+</head>
+<body>
+<div class="bg-glow bg-glow-a"></div>
+<div class="bg-glow bg-glow-b"></div>
+
+<main class="shell">
+    <header class="hero">
+        <div>
+            <p class="eyebrow">Finanças pessoais e do negócio</p>
+            <h1>Controle financeiro com receitas, despesas, categorias, metas e relatórios mensais.</h1>
+            <p class="subtitle">Dashboard consumindo uma API Spring Boot com visão rápida do mês, histórico e lançamentos recentes.</p>
+        </div>
+        <div class="auth-box">
+            <div class="auth-state" id="authState">Carregando sessão...</div>
+            <form id="loginForm" class="auth-form">
+                <label>Usuário<input name="username" value="admin" required></label>
+                <label>Senha<input name="password" type="password" value="admin123" required></label>
+                <button class="btn btn-primary" type="submit">Entrar</button>
+            </form>
+            <button id="logoutBtn" class="btn btn-ghost hidden" type="button">Sair</button>
+        </div>
+    </header>
+
+    <section class="panel">
+        <div class="section-head">
+            <h2>Filtros e exportação</h2>
+            <span class="muted">Use o mesmo período em listas, relatórios e arquivos exportados</span>
+        </div>
+        <div class="filters-grid">
+            <label>Mês
+                <input id="monthPicker" type="month"/>
+            </label>
+            <label>Categoria
+                <select id="filterCategory">
+                    <option value="">Todas</option>
+                </select>
+            </label>
+            <label>Busca
+                <input id="searchFilter" placeholder="Descrição, origem, pagamento..."/>
+            </label>
+            <label>Data inicial
+                <input id="startDateFilter" type="date"/>
+            </label>
+            <label>Data final
+                <input id="endDateFilter" type="date"/>
+            </label>
+            <label>Recorrente
+                <select id="recurringFilter">
+                    <option value="">Todos</option>
+                    <option value="true">Somente recorrentes</option>
+                    <option value="false">Somente avulsos</option>
+                </select>
+            </label>
+        </div>
+        <div class="toolbar">
+            <button id="refreshBtn" class="btn btn-primary" type="button">Atualizar painel</button>
+            <button id="exportPdfBtn" class="btn btn-secondary" type="button">Exportar PDF</button>
+            <button id="exportExcelBtn" class="btn btn-secondary" type="button">Exportar Excel</button>
+        </div>
+    </section>
+
+    <section class="grid cards" id="summaryCards"></section>
+
+    <section class="panel split">
+        <article>
+            <div class="section-head">
+                <h2>Evolução dos últimos meses</h2>
+                <span class="muted">Receita, despesa e saldo</span>
+            </div>
+            <div id="historyChart" class="history-chart"></div>
+        </article>
+        <article>
+            <div class="section-head">
+                <h2>Resumo do mês</h2>
+                <span class="muted" id="reportMonthLabel"></span>
+            </div>
+            <div class="stack">
+                <div>
+                    <h3>Receitas por categoria</h3>
+                    <div id="incomeCategories" class="category-bars"></div>
+                </div>
+                <div>
+                    <h3>Despesas por categoria</h3>
+                    <div id="expenseCategories" class="category-bars"></div>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="panel" id="formsSection">
+        <div class="section-head">
+            <h2>Cadastros rápidos</h2>
+            <span class="muted">Os selects são preenchidos pelas categorias existentes</span>
+        </div>
+        <div class="forms-grid">
+            <form id="categoryForm" class="card-form">
+                <h3>Nova categoria</h3>
+                <label>Nome<input name="name" required></label>
+                <label>Tipo
+                    <select name="nature" required>
+                        <option value="RECEITA">Receita</option>
+                        <option value="DESPESA">Despesa</option>
+                    </select>
+                </label>
+                <label>Cor<input name="color" placeholder="#16a34a"></label>
+                <button class="btn btn-primary" type="submit">Salvar categoria</button>
+            </form>
+
+            <form id="incomeForm" class="card-form">
+                <h3>Nova receita</h3>
+                <label>Descrição<input name="description" required></label>
+                <label>Valor<input name="amount" type="number" step="0.01" min="0.01" required></label>
+                <label>Data<input name="date" type="date" required></label>
+                <label>Categoria<select name="categoryId" id="incomeCategorySelect" required></select></label>
+                <label>Origem<input name="source" placeholder="Cliente, salário..."></label>
+                <button class="btn btn-primary" type="submit">Salvar receita</button>
+            </form>
+
+            <form id="expenseForm" class="card-form">
+                <h3>Nova despesa</h3>
+                <label>Descrição<input name="description" required></label>
+                <label>Valor<input name="amount" type="number" step="0.01" min="0.01" required></label>
+                <label>Data<input name="date" type="date" required></label>
+                <label>Categoria<select name="categoryId" id="expenseCategorySelect" required></select></label>
+                <label>Pagamento<input name="paymentMethod" placeholder="PIX, cartão..."></label>
+                <label class="checkline"><input name="recurring" type="checkbox"> Recorrente</label>
+                <button class="btn btn-primary" type="submit">Salvar despesa</button>
+            </form>
+
+            <form id="goalForm" class="card-form">
+                <h3>Nova meta</h3>
+                <label>Nome<input name="name" required></label>
+                <label>Valor alvo<input name="targetAmount" type="number" step="0.01" min="0.01" required></label>
+                <label>Valor atual<input name="currentAmount" type="number" step="0.01" min="0" required></label>
+                <label>Prazo<input name="deadline" type="date" required></label>
+                <label>Status
+                    <select name="status" required>
+                        <option value="ATIVA">Ativa</option>
+                        <option value="CONCLUIDA">Concluída</option>
+                        <option value="PAUSADA">Pausada</option>
+                    </select>
+                </label>
+                <label>Observações<textarea name="notes" rows="3"></textarea></label>
+                <button class="btn btn-primary" type="submit">Salvar meta</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="section-head">
+            <h2>Últimos lançamentos</h2>
+            <span class="muted">Receitas, despesas, metas e categorias</span>
+        </div>
+        <div class="tables-grid">
+            <div>
+                <h3>Receitas</h3>
+                <div id="incomesTable"></div>
+            </div>
+            <div>
+                <h3>Despesas</h3>
+                <div id="expensesTable"></div>
+            </div>
+            <div>
+                <h3>Metas</h3>
+                <div id="goalsTable"></div>
+            </div>
+            <div>
+                <h3>Categorias</h3>
+                <div id="categoriesTable"></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
