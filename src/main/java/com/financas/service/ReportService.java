@@ -86,8 +86,8 @@ public class ReportService {
     }
 
     public List<MonthlyMetricResponse> buildHistory(YearMonth endMonth, int monthsBack) {
-        return java.util.stream.IntStream.rangeClosed(Math.max(0, monthsBack - 1), 0)
-                .mapToObj(offset -> endMonth.minusMonths(offset))
+        return java.util.stream.IntStream.range(0, Math.max(0, monthsBack))
+                .mapToObj(offset -> endMonth.minusMonths(Math.max(0, monthsBack - 1) - offset))
                 .map(month -> {
                     var report = generateMonthlyReport(month);
                     return new MonthlyMetricResponse(month.toString(), report.totalRevenue(), report.totalExpense(), report.balance());

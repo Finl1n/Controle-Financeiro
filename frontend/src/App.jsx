@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+ï»¿import React, { useEffect, useMemo, useState } from 'react';
 import { Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
@@ -408,13 +408,13 @@ function DashboardPage({ session, onLogout }) {
               title="Receitas"
               items={incomes}
               columns={[
-                { label: 'Descrição', sortable: true, value: item => item.description },
+                { label: 'DescriÃ§Ã£o', sortable: true, value: item => item.description },
                 { label: 'Valor', sortable: true, sortValue: item => Number(item.amount || 0), value: item => format(item.amount) },
                 { label: 'Data', sortable: true, sortValue: item => item.date, value: item => date(item.date) },
                 { label: 'Categoria', sortable: true, value: item => item.categoryName || categoryName(item.categoryId) },
                 { label: 'Origem', sortable: true, value: item => item.source || '-' },
                 {
-                  label: 'Ações',
+                  label: 'AÃ§Ãµes',
                   value: item => actionButtons(
                     () => setEditingIncome({
                       ...item,
@@ -429,13 +429,13 @@ function DashboardPage({ session, onLogout }) {
               title="Despesas"
               items={expenses}
               columns={[
-                { label: 'Descrição', sortable: true, value: item => item.description },
+                { label: 'DescriÃ§Ã£o', sortable: true, value: item => item.description },
                 { label: 'Valor', sortable: true, sortValue: item => Number(item.amount || 0), value: item => format(item.amount) },
                 { label: 'Data', sortable: true, sortValue: item => item.date, value: item => date(item.date) },
                 { label: 'Categoria', sortable: true, value: item => item.categoryName || categoryName(item.categoryId) },
                 { label: 'Pagamento', sortable: true, value: item => `${item.paymentMethod || '-'}${item.recurring ? ' - recorrente' : ''}` },
                 {
-                  label: 'Ações',
+                  label: 'AÃ§Ãµes',
                   value: item => actionButtons(
                     () => setEditingExpense({
                       ...item,
@@ -460,7 +460,7 @@ function DashboardPage({ session, onLogout }) {
                 { label: 'Prazo', sortable: true, sortValue: item => item.deadline, value: item => date(item.deadline) },
                 { label: 'Status', sortable: true, value: item => item.status },
                 {
-                  label: 'Ações',
+                  label: 'AÃ§Ãµes',
                   value: item => actionButtons(
                     () => setEditingGoal({
                       ...item,
@@ -479,7 +479,7 @@ function DashboardPage({ session, onLogout }) {
                 { label: 'Tipo', sortable: true, value: item => item.nature },
                 { label: 'Cor', sortable: true, value: item => item.color },
                 {
-                  label: 'Ações',
+                  label: 'AÃ§Ãµes',
                   value: item => actionButtons(
                     () => setEditingCategory({ ...item }),
                     () => deleteRecord(`/api/categories/${item.id}`)

@@ -1,4 +1,4 @@
-const TOKEN_KEY = 'financas_token';
+﻿const TOKEN_KEY = 'financas_token';
 
 const state = {
   month: new Date().toISOString().slice(0, 7),

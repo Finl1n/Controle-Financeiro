@@ -55,13 +55,17 @@ class FinanceAppIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.totalRevenue").exists())
                 .andExpect(jsonPath("$.totalExpense").exists())
+                .andExpect(jsonPath("$.monthlyHistory.length()").value(6))
                 .andExpect(jsonPath("$.goals").isArray());
     }
 
     @Test
     void shouldFilterIncomesBySearch() throws Exception {
+        var month = YearMonth.now().toString();
+
         mockMvc.perform(get("/api/incomes")
                         .header("Authorization", "Bearer " + token)
+                        .param("month", month)
                         .param("search", "Pagamento"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1));
